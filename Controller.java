@@ -4,6 +4,7 @@ import java.util.*;
 
 public class Controller {
     static ArrayList<Integer> dstorePorts = new ArrayList<>();
+    static Index index = new Index();
 
     public static void main(String[] args) throws Exception {
         int cport = Integer.parseInt(args[0]);
@@ -16,9 +17,12 @@ public class Controller {
             if (line == null) { socket.close(); continue; }
             if (line.startsWith("JOIN")) {
                 dstorePorts.add(Integer.parseInt(line.split(" ")[1]));
-            } else if (line.startsWith("STORE")) {
-                if (dstorePorts.isEmpty()) out.println("ERROR_NOT_ENOUGH_DSTORES");
-                else out.println("STORE_TO " + dstorePorts.get(0));
+            } else if (line.startsWith("LIST")) {
+                StringBuilder sb = new StringBuilder("LIST");
+                for (int i = 0; i < index.fileNames.size(); i++) {
+                    if (index.fileStatus.get(i) == Index.STATUS_STORED) sb.append(" ").append(index.fileNames.get(i));
+                }
+                out.println(sb.toString());
             }
             socket.close();
         }
