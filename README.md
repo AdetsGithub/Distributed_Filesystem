@@ -9,7 +9,7 @@ Java 1.8 is the most common version of java on consumer machines but you will ne
 ### Note
 I included a small script to add the environment variables needed. Change the paths to match the location of your jdk installation.<br> Run it with this command:
 ```
-. j17.sh
+. setup-java17.sh
 ```
 
 <br></br>
